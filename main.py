@@ -43,6 +43,9 @@ def main():
     if text != text.rstrip():
         print("self-check FAILED: line has trailing whitespace", file=sys.stderr)
         return 1
+    if any(ord(ch) < 0x20 or ord(ch) == 0x7F for ch in text):
+        print("self-check FAILED: line contains control characters", file=sys.stderr)
+        return 1
 
     print("wrote {0} ({1} chars)".format(path, len(text)))
     return 0
